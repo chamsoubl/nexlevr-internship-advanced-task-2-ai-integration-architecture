@@ -1,0 +1,100 @@
+
+flowchart TB
+
+    %%{init: {
+        "theme": "base",
+        "themeVariables": {
+            "fontFamily": "Arial, sans-serif",
+            "fontSize": "16px",
+            "edgeLabelBackground": "#FFFFFF",
+            "lineColor": "#64748B",
+            "primaryTextColor": "#1E293B"
+        },
+        "flowchart": {
+            "htmlLabels": true,
+            "curve": "linear",
+            "nodeSpacing": 40,
+            "rankSpacing": 75,
+            "padding": 15
+        }
+    }}%%
+
+    %% MAIN SYSTEM FLOW
+    USER["Business User / Administrator"]
+    AI["HYFUX AI Business Assistant"]
+    GATEWAY["Central Integration Gateway"]
+
+    USER -->|"User request"| AI
+    AI -->|"Authorized tool request"| GATEWAY
+
+    %% SECURITY AND GOVERNANCE
+    subgraph SECURITY["SECURITY AND GOVERNANCE"]
+        direction LR
+        AUTHN["Authentication Service"]
+        AUTHZ["Authorization Engine"]
+        VAULT["Credential Vault"]
+        APPROVAL["Approval Engine"]
+        AUDIT["Audit Logger"]
+    end
+
+    GATEWAY -.->|"Security controls"| SECURITY
+
+    %% INTEGRATION ADAPTERS
+    subgraph ADAPTERS["INTEGRATION ADAPTER LAYER"]
+        direction LR
+        EMAIL["Email Adapter"]
+        DRIVE["Google Drive Adapter"]
+        CRM["CRM Adapter"]
+        WHATSAPP["WhatsApp Business Adapter"]
+        CMS["Website CMS Adapter"]
+    end
+
+    GATEWAY <-->|"Authorized requests and responses"| ADAPTERS
+
+    %% EXTERNAL BUSINESS PLATFORMS
+    subgraph PLATFORMS["EXTERNAL BUSINESS PLATFORMS"]
+        direction LR
+        GMAIL["Gmail"]
+        GOOGLE_DRIVE["Google Drive"]
+        CRM_PLATFORM["CRM Platform"]
+        WA_PLATFORM["WhatsApp Business Platform"]
+        WEBSITE["Website CMS"]
+    end
+
+    EMAIL <-->|"API"| GMAIL
+    DRIVE <-->|"API"| GOOGLE_DRIVE
+    CRM <-->|"API"| CRM_PLATFORM
+    WHATSAPP <-->|"API"| WA_PLATFORM
+    CMS <-->|"Approved API"| WEBSITE
+
+    %% EXTERNAL AI AND DATA PROTECTION
+    subgraph AI_SERVICES["EXTERNAL AI SERVICES"]
+        direction LR
+        DLP["Data Protection Layer"]
+        LLM["External AI Provider"]
+        DLP <-->|"Filtered prompts and responses"| LLM
+    end
+
+    AI <-->|"Permitted information"| DLP
+
+    %% VISUAL STYLES
+    classDef user fill:#E8F1FF,stroke:#3973B9,color:#17365D,stroke-width:2px
+    classDef ai fill:#DFF5F2,stroke:#258B7C,color:#124E47,stroke-width:2px
+    classDef security fill:#E8F5E9,stroke:#39834A,color:#174D24
+    classDef gateway fill:#DCEFE4,stroke:#23834A,color:#174D24,stroke-width:3px
+    classDef adapter fill:#FFF3DF,stroke:#C58A32,color:#684313
+    classDef external fill:#F1EAFF,stroke:#8055B5,color:#45256B
+    classDef protection fill:#FCE7F3,stroke:#BE568A,color:#70264D
+
+    class USER user
+    class AI ai
+    class GATEWAY gateway
+    class AUTHN,AUTHZ,VAULT,APPROVAL,AUDIT security
+    class EMAIL,DRIVE,CRM,WHATSAPP,CMS adapter
+    class GMAIL,GOOGLE_DRIVE,CRM_PLATFORM,WA_PLATFORM,WEBSITE,LLM external
+    class DLP protection
+
+    style SECURITY fill:#F0FDF4,stroke:#39834A,color:#174D24
+    style ADAPTERS fill:#FFFBEB,stroke:#C58A32,color:#684313
+    style PLATFORMS fill:#FAF5FF,stroke:#8055B5,color:#45256B
+    style AI_SERVICES fill:#FDF2F8,stroke:#BE568A,color:#70264D
